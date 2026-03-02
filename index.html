@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terminal Typer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Terminal Typer</h1>
+
+      <section class="controls">
+        <label for="inputText">Paste text</label>
+        <textarea
+          id="inputText"
+          rows="8"
+          placeholder="Paste your text here... Use <pause:5s>, <pause:250ms>, or <clear> for screen clear."
+        ></textarea>
+
+        <div class="actions">
+          <label for="themeSelect">Theme</label>
+          <select id="themeSelect">
+            <option value="dark" selected>Dark</option>
+            <option value="light">Light</option>
+          </select>
+          <label for="soundEnabled">Typing sound</label>
+          <input id="soundEnabled" type="checkbox" checked />
+          <label for="soundProfile">Sound</label>
+          <select id="soundProfile">
+            <option value="blue" selected>Blue Click</option>
+            <option value="brown">Brown Thock</option>
+            <option value="linear">Linear Soft</option>
+            <option value="typewriter">Typewriter</option>
+          </select>
+          <label for="soundVolume">Volume</label>
+          <input id="soundVolume" type="range" min="0" max="100" value="35" />
+          <label for="speed">Speed (chars/sec)</label>
+          <input id="speed" type="number" min="1" max="120" value="30" />
+          <label for="fontSize">Font size (px)</label>
+          <input id="fontSize" type="number" min="12" max="40" value="17" />
+          <button id="startBtn" type="button">Type Text</button>
+          <button id="clearBtn" type="button">Clear</button>
+          <button id="exportBtn" type="button">Export WebM</button>
+        </div>
+        <div class="title-row">
+          <label for="windowTitle">Window title</label>
+          <input id="windowTitle" type="text" value="bash" maxlength="40" />
+        </div>
+        <p id="exportStatus" class="export-status" aria-live="polite"></p>
+      </section>
+
+      <section class="terminal-wrapper" aria-label="Terminal output">
+        <div class="terminal-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span id="windowTitleDisplay" class="title">bash</span>
+        </div>
+        <pre id="terminal" class="terminal"><span id="typed"></span><span id="cursor" class="cursor">█</span></pre>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
